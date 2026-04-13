@@ -1,0 +1,14 @@
+{
+  "id": "washheights-001",
+  "date-create": "2026-04-12",
+  "name-event": "Dominican Culture in Washington Heights",
+  "description": "Washington Heights is a cultural center for the Dominican community in NYC. It is known for vibrant music, food, and traditions, as well as events like the Dominican Day Parade.",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Washington_Heights_Broadway.jpg",
+  "video": "https://www.youtube.com/watch?v=Y1Z4FQ6kN6Y",
+  "share-event": true,
+  "label": "Dominican Culture",
+  "tag": ["Dominican", "Caribbean", "Music", "Parade", "Community"],
+  "lat": 40.8448,
+  "lng": -73.9385,
+  "color": "#9B59B6"
+}

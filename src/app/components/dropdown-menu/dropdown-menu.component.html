@@ -1,0 +1,56 @@
+<div class="menu-wrapper">
+  <!-- Trigger button -->
+  <button class="trigger-btn" (click)="toggle()" [class.active]="isOpen()" title="Menu">
+    <span class="trigger-label">Culture Memorial</span>
+    <svg class="chevron" [class.open]="isOpen()" width="14" height="14" viewBox="0 0 24 24"
+         fill="none" stroke="currentColor" stroke-width="2.5">
+      <polyline points="6 9 12 15 18 9"/>
+    </svg>
+  </button>
+
+  <!-- Dropdown panel -->
+  @if (isOpen()) {
+    <div class="dropdown-panel">
+      <button class="menu-item" (click)="emit('add')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
+        </svg>
+        Add Cultural Memorial
+      </button>
+
+      <button class="menu-item" (click)="emit('edit')" [class.active-item]="editMode">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+          <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+        </svg>
+        {{ editMode ? 'Exit Edit Mode' : 'Edit' }}
+      </button>
+
+      <div class="divider"></div>
+
+      <button class="menu-item" (click)="emit('undo')" [disabled]="!canUndo">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/>
+        </svg>
+        Undo
+      </button>
+
+      <button class="menu-item" (click)="emit('redo')" [disabled]="!canRedo">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="15 14 20 9 15 4"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/>
+        </svg>
+        Redo
+      </button>
+
+      <div class="divider"></div>
+
+      <button class="menu-item save-item" (click)="emit('save')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+          <polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>
+        </svg>
+        Save
+      </button>
+    </div>
+  }
+</div>

@@ -1,0 +1,128 @@
+<aside class="sidebar" [class.open]="open">
+  @if (marker) {
+
+    <!-- Header -->
+    <div class="sidebar-header" [style.borderColor]="marker.color">
+      <div class="header-meta">
+        <span class="label-badge" [style.background]="marker.color">{{ marker.label }}</span>
+        <span class="date">{{ formattedDate }}</span>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn edit-btn" (click)="onEdit()" title="Edit memorial">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+          </svg>
+        </button>
+        <button class="icon-btn close-btn" (click)="close()" title="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="sidebar-body">
+
+      <!-- Title -->
+      <h2 class="title">{{ marker['name-event'] }}</h2>
+
+      <!-- Tags -->
+      @if (marker.tag.length) {
+        <div class="tags">
+          @for (t of marker.tag; track t) {
+            <span class="tag" [style.color]="marker.color" [style.borderColor]="marker.color">{{ t }}</span>
+          }
+        </div>
+      }
+
+      <!-- Description -->
+      <p class="description">{{ marker.description }}</p>
+
+      <!-- ═══ IMAGE GALLERY ═══ -->
+      @if (marker.image) {
+        <div class="gallery-section">
+          <p class="section-label">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="3"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+            </svg>
+            Photo
+          </p>
+
+          @if (imageError()) {
+            <div class="media-error">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/>
+                <line x1="12" y1="16" x2="12.01" y2="16"/>
+              </svg>
+              <p>sorry there is a error in our server</p>
+              <button class="retry-btn" (click)="retryImage()">Try again</button>
+            </div>
+          } @else {
+            <div class="gallery-card">
+              <img [src]="marker.image"
+                   [alt]="marker['name-event']"
+                   class="gallery-img"
+                   (error)="onImageError()">
+            </div>
+          }
+        </div>
+      }
+
+      <!-- ═══ VIDEO ═══ -->
+      @if (marker.video && videoKind !== 'none') {
+        <div class="gallery-section">
+          <p class="section-label">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="23 7 16 12 23 17 23 7"/>
+              <rect x="1" y="5" width="15" height="14" rx="2"/>
+            </svg>
+            Video
+          </p>
+
+          @if (videoError()) {
+            <div class="media-error">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/>
+                <line x1="12" y1="16" x2="12.01" y2="16"/>
+              </svg>
+              <p>sorry there is a error in our server</p>
+              <button class="retry-btn" (click)="retryVideo()">Try again</button>
+            </div>
+          } @else {
+
+            @if (videoKind === 'youtube' || videoKind === 'vimeo') {
+              <!-- YouTube / Vimeo embed -->
+              <div class="video-wrap">
+                <iframe [src]="embedUrl!"
+                        title="Memorial video"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen
+                        (error)="onVideoError()"></iframe>
+              </div>
+            }
+
+            @if (videoKind === 'direct') {
+              <!-- Firebase Storage / direct video file -->
+              <div class="video-wrap">
+                <video [src]="directVideoUrl!" controls class="direct-video" (error)="onVideoError()">
+                  <track kind="captions" label="No captions available">
+                </video>
+              </div>
+            }
+          }
+        </div>
+      }
+
+      <!-- Coordinates -->
+      <div class="coords">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="10" r="3"/>
+          <path d="M12 2a8 8 0 0 0-8 8c0 5.5 8 14 8 14s8-8.5 8-14a8 8 0 0 0-8-8z"/>
+        </svg>
+        {{ marker.lat.toFixed(4) }}, {{ marker.lng.toFixed(4) }}
+      </div>
+    </div>
+  }
+</aside>

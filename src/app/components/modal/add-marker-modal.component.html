@@ -1,0 +1,249 @@
+@if (open) {
+  <div class="overlay" (click)="cancel()">
+    <div class="modal" (click)="$event.stopPropagation()">
+
+      <!-- Header -->
+      <div class="modal-header">
+        <h3>{{ editMarker ? 'Edit Memorial' : 'Add Cultural Memorial' }}</h3>
+        <button class="close-btn" (click)="cancel()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body">
+
+        <!-- Name -->
+        <div class="field">
+          <label>Name <span class="required">*</span></label>
+          <input type="text" [(ngModel)]="form['name-event']" placeholder="e.g. Harlem Jazz Festival" />
+        </div>
+
+        <!-- Label -->
+        <div class="field">
+          <label>Label / Short Title</label>
+          <input type="text" [(ngModel)]="form.label" placeholder="e.g. Jazz Hub" />
+        </div>
+
+        <!-- Description -->
+        <div class="field">
+          <label>Description</label>
+          <textarea [(ngModel)]="form.description" rows="3"
+                    placeholder="Describe the cultural significance..."></textarea>
+        </div>
+
+        <!-- ══════════ IMAGE ══════════ -->
+        <div class="field">
+          <label>Image</label>
+          <div class="media-tabs">
+            <button class="tab-btn" [class.active]="imageMode() === 'url'"
+                    (click)="setImageMode('url')">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+              </svg>
+              Paste URL
+            </button>
+            <button class="tab-btn" [class.active]="imageMode() === 'upload'"
+                    (click)="setImageMode('upload')">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/>
+                <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+              </svg>
+              Upload File
+            </button>
+          </div>
+
+          @if (imageMode() === 'url') {
+            <div class="url-row">
+              <input type="url" [(ngModel)]="form.image" placeholder="https://..." />
+              @if (form.image) {
+                <button class="copy-btn" (click)="copyImageLink()" [class.copied]="imageCopied()"
+                        title="Copy share link">
+                  @if (imageCopied()) {
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                  } @else {
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                    </svg>
+                  }
+                </button>
+              }
+            </div>
+          }
+
+          @if (imageMode() === 'upload') {
+            <input #imageInput type="file" accept="image/*" class="hidden-input"
+                   (change)="onImageFile($event)">
+            @if (!imageUpload()) {
+              <button class="upload-zone" (click)="triggerImagePicker()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="3" y="3" width="18" height="18" rx="3"/>
+                  <circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+                </svg>
+                <span>Click to choose an image</span>
+                <small>JPG, PNG, WEBP, GIF</small>
+              </button>
+            }
+            @if (imageUpload(); as s) {
+              @if (s.error) {
+                <div class="upload-error">{{ s.error }}</div>
+              } @else if (s.url) {
+                <div class="upload-done">
+                  <img [src]="s.url" class="upload-preview" alt="preview">
+                  <div class="upload-done-row">
+                    <span class="done-label">Uploaded</span>
+                    <button class="copy-btn" [class.copied]="imageCopied()" (click)="copyImageLink()"
+                            title="Copy share link">
+                      @if (imageCopied()) { Copied! } @else { Copy link }
+                    </button>
+                    <button class="reupload-btn" (click)="triggerImagePicker()">Replace</button>
+                  </div>
+                </div>
+              } @else {
+                <div class="progress-wrap">
+                  <div class="progress-bar" [style.width.%]="s.progress"></div>
+                </div>
+                <div class="progress-label">Uploading… {{ s.progress }}%</div>
+              }
+            }
+          }
+        </div>
+
+        <!-- ══════════ VIDEO ══════════ -->
+        <div class="field">
+          <label>Video</label>
+          <div class="media-tabs">
+            <button class="tab-btn" [class.active]="videoMode() === 'url'"
+                    (click)="setVideoMode('url')">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+              </svg>
+              YouTube / Vimeo
+            </button>
+            <button class="tab-btn" [class.active]="videoMode() === 'upload'"
+                    (click)="setVideoMode('upload')">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/>
+                <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+              </svg>
+              Upload File
+            </button>
+          </div>
+
+          @if (videoMode() === 'url') {
+            <div class="url-row">
+              <input type="url" [(ngModel)]="form.video"
+                     placeholder="https://youtube.com/watch?v=..." />
+              @if (form.video) {
+                <button class="copy-btn" (click)="copyVideoLink()" [class.copied]="videoCopied()"
+                        title="Copy share link">
+                  @if (videoCopied()) {
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                  } @else {
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                    </svg>
+                  }
+                </button>
+              }
+            </div>
+          }
+
+          @if (videoMode() === 'upload') {
+            <input #videoInput type="file" accept="video/*" class="hidden-input"
+                   (change)="onVideoFile($event)">
+            @if (!videoUpload()) {
+              <button class="upload-zone" (click)="triggerVideoPicker()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/>
+                </svg>
+                <span>Click to choose a video</span>
+                <small>MP4, MOV, WEBM</small>
+              </button>
+            }
+            @if (videoUpload(); as s) {
+              @if (s.error) {
+                <div class="upload-error">{{ s.error }}</div>
+              } @else if (s.url) {
+                <div class="upload-done">
+                  <video [src]="s.url" class="upload-preview" controls muted>
+                    <track kind="captions" label="No captions available">
+                  </video>
+                  <div class="upload-done-row">
+                    <span class="done-label">Uploaded</span>
+                    <button class="copy-btn" [class.copied]="videoCopied()" (click)="copyVideoLink()"
+                            title="Copy share link">
+                      @if (videoCopied()) { Copied! } @else { Copy link }
+                    </button>
+                    <button class="reupload-btn" (click)="triggerVideoPicker()">Replace</button>
+                  </div>
+                </div>
+              } @else {
+                <div class="progress-wrap">
+                  <div class="progress-bar" [style.width.%]="s.progress"></div>
+                </div>
+                <div class="progress-label">Uploading… {{ s.progress }}%</div>
+              }
+            }
+          }
+        </div>
+
+        <!-- Tags -->
+        <div class="field">
+          <label>Tags <span class="hint">(comma-separated)</span></label>
+          <input type="text" [(ngModel)]="form.tag" placeholder="Music, Food, History" />
+        </div>
+
+        <!-- Color picker -->
+        <fieldset class="field color-fieldset">
+          <legend class="field-legend">Pin Color</legend>
+          <div class="color-grid">
+            @for (c of colorPalette; track c) {
+              <button class="swatch" [style.background]="c"
+                      [class.selected]="selectedColor() === c"
+                      (click)="pickColor(c)" [title]="c"></button>
+            }
+          </div>
+        </fieldset>
+
+        <!-- Coordinates preview -->
+        @if (pendingLatLng && !editMarker) {
+          <div class="coords-preview">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="10" r="3"/>
+              <path d="M12 2a8 8 0 0 0-8 8c0 5.5 8 14 8 14s8-8.5 8-14a8 8 0 0 0-8-8z"/>
+            </svg>
+            {{ pendingLatLng.lat.toFixed(5) }}, {{ pendingLatLng.lng.toFixed(5) }}
+          </div>
+        }
+      </div>
+
+      <!-- Footer -->
+      <div class="modal-footer">
+        <button class="btn-cancel" (click)="cancel()">Cancel</button>
+        <button class="btn-submit" (click)="submit()"
+                [disabled]="!form['name-event'].trim() || isUploading"
+                [class.uploading]="isUploading">
+          @if (isUploading) {
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                 class="spin-icon">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+            </svg>
+            Uploading…
+          } @else {
+            {{ editMarker ? 'Save Changes' : 'Add Memorial' }}
+          }
+        </button>
+      </div>
+
+    </div>
+  </div>
+}

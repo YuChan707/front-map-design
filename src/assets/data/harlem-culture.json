@@ -1,0 +1,14 @@
+{
+  "id": "harlem-001",
+  "date-create": "2026-04-12",
+  "name-event": "Harlem Cultural Renaissance",
+  "description": "Harlem is a historic center of African American culture, known for the Harlem Renaissance, jazz music, art, and literature. It remains a vibrant hub for cultural expression, soul food, and community pride.",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Harlem_125th_Street.jpg",
+  "video": "https://www.youtube.com/watch?v=8h9q2P6Qz9I",
+  "share-event": true,
+  "label": "Harlem Culture",
+  "tag": ["African American", "Jazz", "History", "Art", "Renaissance"],
+  "lat": 40.8116,
+  "lng": -73.9465,
+  "color": "#E63946"
+}

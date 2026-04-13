@@ -1,0 +1,67 @@
+<div class="filter-panel" [class.open]="open">
+
+  <!-- Header -->
+  <div class="fp-header">
+    <div class="fp-title">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+      </svg>
+      Filter Memorials
+    </div>
+    <div class="fp-header-right">
+      @if (activeCount() > 0) {
+        <button class="clear-btn" (click)="clearAll()">Clear all</button>
+      }
+      <button class="icon-btn close-btn" (click)="close()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Search -->
+  <div class="fp-section">
+    <label class="fp-label" for="fp-search">Search by title</label>
+    <div class="search-row">
+      <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24"
+           fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input id="fp-search"
+             type="text"
+             class="search-input"
+             placeholder="e.g. Harlem Jazz…"
+             [value]="searchQuery()"
+             (input)="onSearch($any($event.target).value)">
+      @if (searchQuery()) {
+        <button class="clear-x" (click)="onSearch('')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- Tag chips -->
+  @if (allTags.length) {
+    <div class="fp-section">
+      <p class="fp-label">Filter by tag</p>
+      <div class="tag-grid">
+        @for (tag of allTags; track tag) {
+          <button class="tag-chip"
+                  [class.active]="isActive(tag)"
+                  (click)="toggleTag(tag)">
+            {{ tag }}
+          </button>
+        }
+      </div>
+    </div>
+  }
+
+  @if (allTags.length === 0 && !searchQuery()) {
+    <p class="fp-empty">Add memorials with tags to use this filter.</p>
+  }
+
+</div>

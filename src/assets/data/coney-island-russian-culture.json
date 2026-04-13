@@ -1,0 +1,14 @@
+{
+  "id": "coney-001",
+  "date-create": "2026-04-12",
+  "name-event": "Russian Community in Coney Island",
+  "description": "Coney Island, especially Brighton Beach, is known as 'Little Odessa' due to its large Russian-speaking population. It offers Eastern European cuisine, cultural shops, and a strong immigrant community presence.",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Brighton_Beach_Brooklyn.jpg",
+  "video": "https://www.youtube.com/watch?v=Yk5g6Ck8Z6g",
+  "share-event": true,
+  "label": "Little Odessa",
+  "tag": ["Russian", "Immigrant", "Brighton Beach", "Food", "Culture"],
+  "lat": 40.5755,
+  "lng": -73.9707,
+  "color": "#2A9D8F"
+}

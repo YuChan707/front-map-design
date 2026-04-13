@@ -1,0 +1,14 @@
+{
+  "id": "flushing-001",
+  "date-create": "2026-04-12",
+  "name-event": "Chinese Culture in Flushing",
+  "description": "Flushing, Queens, is home to one of the largest and fastest-growing Chinese communities in New York City. It features authentic cuisine, traditional markets, and cultural festivals such as Lunar New Year celebrations.",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Flushing_Chinatown_Main_Street.jpg",
+  "video": "https://www.youtube.com/watch?v=0zv4s6cQfWQ",
+  "share-event": true,
+  "label": "Flushing Chinatown",
+  "tag": ["Chinese", "Food", "Festival", "Lunar New Year", "Community"],
+  "lat": 40.7674,
+  "lng": -73.8330,
+  "color": "#F4A261"
+}
